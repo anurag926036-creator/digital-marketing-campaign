@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Veltrix | Campaign Performance Dashboard</title>
+<style>
+:root{--navy:#071426;--panel:#10233c;--panel2:#142c49;--blue:#4da3ff;--cyan:#8bd2ff;--text:#eef5ff;--muted:#a9bdd4;--line:#29425f}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(140deg,#06101e,#0b1e34 60%,#102c4b);color:var(--text);font:15px/1.5 Inter,Segoe UI,Arial,sans-serif}
+.wrap{max-width:1200px;margin:auto;padding:28px}.top{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}.brand{font-size:26px;font-weight:900;letter-spacing:5px;color:#fff}.brand span{color:var(--blue)}.sub{color:var(--muted);margin-top:3px}.tag{border:1px solid #37618a;color:var(--cyan);padding:8px 13px;border-radius:30px;font-size:12px;letter-spacing:1px}
+h1{font-size:clamp(26px,4vw,42px);margin:30px 0 5px}.intro{color:var(--muted);max-width:760px;margin:0 0 22px}
+.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:20px 0}.controls label{color:var(--muted)}select{background:#10233c;color:white;border:1px solid var(--line);padding:10px 14px;border-radius:9px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card,.panel{background:linear-gradient(145deg,#10233c,#0c1d32);border:1px solid var(--line);border-radius:16px;padding:19px;box-shadow:0 12px 30px #0002}.klabel{color:var(--muted);font-size:13px}.kval{font-size:clamp(23px,3vw,32px);font-weight:800;margin:8px 0 1px}.hint{font-size:12px;color:var(--cyan)}
+.panels{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;margin-top:14px}.panel h2{font-size:17px;margin:0 0 15px}.bars{display:grid;gap:14px}.barrow{display:grid;grid-template-columns:110px 1fr 70px;align-items:center;gap:10px;font-size:13px}.track{height:12px;background:#203954;border-radius:20px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#287de0,#8bd2ff);border-radius:20px}.legend{color:var(--muted);font-size:12px;margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:right;padding:11px 8px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-weight:600}.tablewrap{overflow-x:auto}.note{color:var(--muted);font-size:12px;margin:18px 0 0}.foot{margin-top:25px;color:var(--muted);font-size:12px;text-align:center}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.panels{grid-template-columns:1fr}}@media(max-width:480px){.wrap{padding:17px}.grid{grid-template-columns:1fr 1fr}.kval{font-size:22px}.barrow{grid-template-columns:85px 1fr 54px;font-size:11px}}
+</style></head><body><main class="wrap">
+<header class="top"><div><div class="brand">VEL<span>TRIX</span></div><div class="sub">Move smarter. Carry better.</div></div><div class="tag">30-DAY LAUNCH CAMPAIGN · PLANNING VIEW</div></header>
+<h1>Campaign Performance Dashboard</h1><p class="intro">A consolidated view of the V-Transit Smart Backpack launch plan across paid social, search, video and creator activity.</p>
+<div class="controls"><label for="channel">Filter channel</label><select id="channel"><option value="All">All channels</option><option>Instagram</option><option>Facebook</option><option>Google Search</option><option>YouTube</option><option>Micro-creators</option></select><span class="tag">Illustrative sample data</span></div>
+<section class="grid">
+<div class="card"><div class="klabel">Impressions</div><div class="kval" id="impressions">500,000</div><div class="hint">Campaign visibility</div></div>
+<div class="card"><div class="klabel">Link clicks</div><div class="kval" id="clicks">12,000</div><div class="hint">Traffic generated</div></div>
+<div class="card"><div class="klabel">Planned spend</div><div class="kval" id="spend">₹1,50,000</div><div class="hint">Allocated budget</div></div>
+<div class="card"><div class="klabel">Conversions</div><div class="kval" id="conversions">300</div><div class="hint">Illustrative target</div></div>
+<div class="card"><div class="klabel">CTR</div><div class="kval" id="ctr">2.40%</div><div class="hint">Clicks ÷ impressions</div></div>
+<div class="card"><div class="klabel">Avg. CPC</div><div class="kval" id="cpc">₹12.50</div><div class="hint">Spend ÷ clicks</div></div>
+<div class="card"><div class="klabel">CPA</div><div class="kval" id="cpa">₹500</div><div class="hint">Spend ÷ conversions</div></div>
+<div class="card"><div class="klabel">ROAS</div><div class="kval" id="roas">7.0x</div><div class="hint">Revenue ÷ spend</div></div>
+</section>
+<section class="panels"><div class="panel"><h2>Planned budget by channel</h2><div id="budgetBars" class="bars"></div><div class="legend">Budget allocation in INR. Bar lengths are relative to the largest channel allocation.</div></div>
+<div class="panel"><h2>Conversions by channel</h2><div id="conversionBars" class="bars"></div><div class="legend">Illustrative conversion targets by channel.</div></div></section>
+<section class="panel" style="margin-top:14px"><h2>Channel performance detail</h2><div class="tablewrap"><table><thead><tr><th>Channel</th><th>Impressions</th><th>Clicks</th><th>Spend</th><th>Conv.</th><th>Revenue</th><th>CTR</th><th>ROAS</th></tr></thead><tbody id="rows"></tbody></table></div><p class="note">Method: CTR = clicks / impressions; CPC = spend / clicks; CPA = spend / conversions; ROAS = revenue / spend. Zero-impression creator activity is modelled as assisted/attributed conversions for classroom illustration; real reporting requires trackable links and a defined attribution method.</p></section>
+<p class="note"><strong>Academic disclaimer:</strong> All values are simulated planning targets, not actual ad platform results. Revenue assumes ₹3,499 per conversion. Reach is not summed here because platform reach can overlap.</p>
+<div class="foot">VELTRIX · DIGITAL MARKETING CAMPAIGN DEVELOPMENT · PGDM PRACTICAL PROJECT</div>
+</main><script>
+const data=[
+{c:"Instagram",i:220000,k:5500,s:50000,v:140,r:489860},
+{c:"Facebook",i:120000,k:2400,s:20000,v:45,r:157455},
+{c:"Google Search",i:110000,k:3300,s:45000,v:90,r:314910},
+{c:"YouTube",i:50000,k:800,s:20000,v:15,r:52485},
+{c:"Micro-creators",i:0,k:0,s:15000,v:10,r:34990}
+];
+const money=n=>"₹"+Math.round(n).toLocaleString("en-IN"),num=n=>Math.round(n).toLocaleString("en-IN"),pct=n=>n.toFixed(2)+"%";
+function draw(){const f=document.getElementById("channel").value, d=f==="All"?data:data.filter(x=>x.c===f);
+const t=d.reduce((a,x)=>({i:a.i+x.i,k:a.k+x.k,s:a.s+x.s,v:a.v+x.v,r:a.r+x.r}),{i:0,k:0,s:0,v:0,r:0});
+document.getElementById("impressions").textContent=num(t.i);document.getElementById("clicks").textContent=num(t.k);document.getElementById("spend").textContent=money(t.s);document.getElementById("conversions").textContent=num(t.v);
+document.getElementById("ctr").textContent=pct(t.i?t.k/t.i*100:0);document.getElementById("cpc").textContent=money(t.k?t.s/t.k:0);document.getElementById("cpa").textContent=money(t.v?t.s/t.v:0);document.getElementById("roas").textContent=(t.s?t.r/t.s:0).toFixed(1)+"x";
+const maxS=Math.max(...d.map(x=>x.s),1),maxV=Math.max(...d.map(x=>x.v),1);
+document.getElementById("budgetBars").innerHTML=d.map(x=>'<div class="barrow"><span>'+x.c+'</span><div class="track"><div class="fill" style="width:'+(x.s/maxS*100)+'%"></div></div><b>'+money(x.s)+'</b></div>').join("");
+document.getElementById("conversionBars").innerHTML=d.map(x=>'<div class="barrow"><span>'+x.c+'</span><div class="track"><div class="fill" style="width:'+(x.v/maxV*100)+'%"></div></div><b>'+x.v+'</b></div>').join("");
+document.getElementById("rows").innerHTML=d.map(x=>'<tr><td>'+x.c+'</td><td>'+num(x.i)+'</td><td>'+num(x.k)+'</td><td>'+money(x.s)+'</td><td>'+x.v+'</td><td>'+money(x.r)+'</td><td>'+(x.i?pct(x.k/x.i*100):"—")+'</td><td>'+(x.s?(x.r/x.s).toFixed(1)+"x":"—")+'</td></tr>').join("");
+}
+document.getElementById("channel").addEventListener("change",draw);draw();
+</script></body></html>
